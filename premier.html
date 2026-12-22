@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Measure Master Premier — photo-based measurement, camera height calibration and 3D distance measurement." />
+  <title>Measure Master — Premier Ver.</title>
+  <link rel="icon" type="image/png" href="/images/mm_logo.png" />
+  <style>
+    :root{
+      --pm-bg:#f3faf5;
+      --pm-page:#eef8f1;
+      --pm-text:#111827;
+      --pm-muted:#4b5563;
+      --pm-border:rgba(31,41,55,.75);
+      --pm-border-soft:rgba(31,41,55,.25);
+      --pm-note:#dc2626;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans",sans-serif;
+      background:var(--pm-page);color:var(--pm-text);
+    }
+    /* Header: same frame as howtouse.html */
+    header{padding:14px 18px 10px;background:#fff;border-bottom:1px solid rgba(31,41,55,.12)}
+    .header-top,.brand,.right{display:flex;align-items:center;gap:10px}
+    .header-top{justify-content:space-between;gap:12px}
+    .logo{width:28px;height:28px;flex:none;border-radius:8px;background:url("/images/mm_logo.png") center/contain no-repeat,#fff;border:1px solid rgba(31,41,55,.18)}
+    .lang{display:flex;gap:6px}
+    .lang button{border:1px solid rgba(31,41,55,.18);background:#fff;border-radius:999px;padding:6px 10px;cursor:pointer;color:#374151}
+    .lang button[aria-pressed="true"]{background:#e3f2e6;border-color:#39814e;color:#17542b;font-weight:700}
+    .header-bottom{margin-top:10px}
+    nav{display:flex;flex-wrap:wrap;gap:10px}
+    nav a{text-decoration:none;color:#374151;padding:6px 10px;border-radius:999px;border:1px solid rgba(31,41,55,.12);background:#fff;font-size:.96rem}
+    nav a[aria-current="page"]{background:#dcefe0;border-color:#39814e;color:#17542b;font-weight:700}
+    a:focus-visible,button:focus-visible{outline:3px solid #287b45;outline-offset:3px}
+    main{width:min(1180px,70%);margin:0 auto;padding:18px 0 28px}
+    .card.premier{background:var(--pm-bg);border:1px solid rgba(31,41,55,.12);padding:18px 14px 24px}
+    h1{margin:0 0 18px;font-size:1.55rem;text-align:center}
+    footer{text-align:center;color:#6b7280;font-size:.92rem;padding:20px 12px 30px}
+    /* Layout: same subject / title / card / remark hierarchy */
+    #pmContent{
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:20px 18px;align-items:start;width:100%;
+    }
+    .pm-item--full,.pm-subject,.pm-title,.pm-remark,.pm-divider,.pm-spacer{grid-column:1 / -1;width:100%}
+    .pm-subject{
+      text-align:center;font-weight:900;font-size:2.05rem;line-height:1.34;
+      margin:16px 0 8px;padding:14px 16px 10px;
+      border-top:2px solid rgba(31,41,55,.85);border-bottom:1px solid var(--pm-border-soft);
+      overflow-wrap:anywhere;word-break:keep-all;
+    }
+    .pm-title{
+      margin:8px 0 0;padding:10px 14px 8px;border:1px solid var(--pm-border);
+      background:var(--pm-bg);text-align:center;font-weight:800;font-size:1.45rem;line-height:1.36;
+    }
+    .pm-card{display:flex;flex-direction:column;min-width:0;width:100%;background:var(--pm-bg)}
+    .pm-card__media{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--pm-border);background:#fff;overflow:hidden}
+    .pm-card__media--multiple{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pm-photo{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;margin:0}
+    .pm-photo + .pm-photo{border-left:1px solid var(--pm-border-soft)}
+    .pm-photo img{display:block;width:100%;height:auto;object-fit:contain;max-width:100%}
+    .pm-card--banner .pm-card__media{border:none}
+    .pm-card--banner .pm-photo a{display:block;width:min(100%,760px);margin:auto}
+    .pm-card--banner .pm-photo img{width:100%;height:auto}
+    .pm-card--screens .pm-photo img,.pm-card--portrait .pm-photo img{max-height:590px;width:100%;object-fit:contain}
+    .pm-card--posture .pm-photo img{max-height:420px;width:100%;object-fit:contain}
+    .pm-card__body{border:1px solid var(--pm-border);padding:11px 13px 12px;background:var(--pm-bg)}
+    .pm-card__media + .pm-card__body{border-top:0}
+    .pm-card__title{font-weight:800;font-size:1.18rem;line-height:1.4;color:var(--pm-text);text-align:center;margin:0 0 8px}
+    .pm-body{font-size:1.04rem;line-height:1.55;color:var(--pm-muted);word-break:keep-all;overflow-wrap:anywhere}
+    .pm-body + .pm-body{margin-top:7px}
+    .pm-body--center{text-align:center}
+    .pm-body--right{text-align:right}
+    .pm-body-row{display:flex;gap:12px}
+    .pm-body-row .pm-body{flex:1 1 0;margin:0}
+    .pm-remark{
+      margin:0;padding:12px 14px;background:#fff8f8;
+      border:1px solid var(--pm-border);text-align:left;
+    }
+    .pm-remark .pm-body,.pm-card--note .pm-body{color:var(--pm-note)}
+    .pm-remark__title{font-size:1.05rem;color:var(--pm-note);text-align:center;margin:0 0 8px}
+    .pm-divider{display:flex;align-items:center;gap:16px;margin:30px 0 18px}
+    .pm-divider::before,.pm-divider::after{content:"";flex:1;border-top:3px solid var(--pm-border)}
+    .pm-divider__label{font-weight:800;text-align:center;font-size:1.2rem}
+    .pm-spacer{height:18px}.pm-spacer--sm{height:10px}.pm-spacer--lg{height:28px}
+    .pm-inline-icon{display:inline-block;width:1.2em;height:1.2em;object-fit:contain;vertical-align:-.18em;margin:0 .18em}
+    .pm-image-error{display:block;padding:16px;text-align:center;color:var(--pm-muted);font-size:.9rem;overflow-wrap:anywhere}
+    @media(max-width:900px){
+      main{width:calc(100% - 24px)}
+      #pmContent{grid-template-columns:1fr;gap:18px}
+      .pm-subject{font-size:1.62rem;padding:12px 10px 8px;margin:14px 0 6px}
+      .pm-title{font-size:1.18rem;padding:9px 12px}
+      .pm-card__body{padding:10px}
+      .pm-body{font-size:1rem;line-height:1.5}
+      .pm-remark{padding:10px}
+      /* Individual screen shots remain readable instead of shrinking two into one row. */
+      .pm-card__media--multiple{grid-template-columns:1fr}
+      .pm-photo + .pm-photo{border-left:0;border-top:1px solid var(--pm-border-soft)}
+      .pm-card--screens .pm-photo img{max-height:none}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <strong>Measure Master</strong>
+    </div>
+    <div class="right">
+      <div class="lang">
+        <button type="button" data-lang-btn="ko" aria-label="한국어" aria-pressed="false">🇰🇷 KO</button>
+        <button type="button" data-lang-btn="en" aria-label="English" aria-pressed="false">🇺🇸 EN</button>
+      </div>
+    </div>
+  </div>
+  <div class="header-bottom">
+    <nav>
+      <a href="/index.html" data-i18n="idx.nav.home">Home</a>
+      <a href="/howtouse.html" data-i18n="idx.nav.howtouse">How to use</a>
+      <a href="/premier.html" data-i18n="idx.nav.premier" aria-current="page">Premier Ver.</a>
+      <a href="/reviews.html" data-i18n="idx.nav.reviews">Reviews</a>
+      <a href="/privacy.html" data-i18n="idx.nav.privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="card premier">
+    <h1 data-i18n="pm_page_title">Measure Master Premier</h1>
+    <div id="pmContent" aria-busy="true"></div>
+    <noscript>JavaScript is required to display the Premier user guide.</noscript>
+  </section>
+</main>
+<footer>© <span id="year"></span> Measure Master. <span data-i18n="pm_copyright">All rights reserved.</span></footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const LAYOUT_URL = "/assets/data/pm_000_layout.json";
+  const STRINGS_URL = {
+    ko: "/assets/data/pm_strings_ko.json",
+    en: "/assets/data/pm_strings_en.json"
+  };
+  // Same preference key used by the existing website. Premier uses its own
+  // translation files so the existing common language files need no replacement.
+  const LANG_KEY = "mm_lang";
+  const grid = document.getElementById("pmContent");
+  let items = [];
+  let dictionaries = {};
+  let ready = false;
+  let failed = false;
+  let lang = initialLanguage();
+
+  function normalizeLang(value){
+    const s = String(value || "").toLowerCase();
+    return /^ko(?:[-_]|$)/.test(s) ? "ko" : /^en(?:[-_]|$)/.test(s) ? "en" : null;
+  }
+  function initialLanguage(){
+    const queryLang = normalizeLang(new URLSearchParams(location.search).get("lang"));
+    let stored = null;
+    try{ stored = normalizeLang(localStorage.getItem(LANG_KEY)); }catch(e){}
+    return queryLang || stored || normalizeLang(navigator.language) || "en";
+  }
+  function tBySid(sid){
+    if(!sid) return "";
+    return dictionaries[lang]?.[sid] ?? dictionaries.en?.[sid] ?? sid;
+  }
+  function el(tag, className, text){
+    const node=document.createElement(tag);
+    if(className) node.className=className;
+    if(text!==undefined) node.textContent=text;
+    return node;
+  }
+  function updateLanguageUI(){
+    document.documentElement.lang=lang;
+    document.title="Measure Master — "+(lang==="ko"?"프로 버전":"Premier Ver.");
+    document.querySelectorAll("[data-lang-btn]").forEach(button=>{
+      button.setAttribute("aria-pressed",String(button.dataset.langBtn===lang));
+    });
+    if(ready){
+      document.querySelectorAll("[data-i18n]").forEach(node=>{
+        node.textContent=tBySid(node.dataset.i18n);
+      });
+    }
+  }
+  function setLanguage(next, persist){
+    const wanted=normalizeLang(next);
+    if(!wanted) return;
+    lang=wanted;
+    if(persist){
+      try{localStorage.setItem(LANG_KEY,lang);}catch(e){}
+      const url=new URL(location.href);
+      if(url.searchParams.has("lang")){
+        url.searchParams.set("lang",lang);
+        history.replaceState(null,"",url);
+      }
+    }
+    updateLanguageUI();
+    if(ready) renderItems();
+    else if(failed) showLoadError();
+  }
+
+  function makeBodyLine(spec){
+    const s=typeof spec==="string"?{sid:spec}:spec||{};
+    const line=el("div","pm-body pm-body--"+(["left","center","right"].includes(s.align)?s.align:"left"));
+    if(Array.isArray(s.parts)&&s.parts.length){
+      s.parts.forEach(part=>{
+        if(part.sid) line.append(el("span",null,tBySid(part.sid)));
+        else if(part.text) line.append(el("span",null,part.text));
+        else if(part.icon){
+          const icon=el("img","pm-inline-icon");
+          icon.src=part.icon;icon.alt="";
+          line.append(icon);
+        }
+      });
+    }else line.textContent=tBySid(s.sid);
+    if(s.dx&&s.dx!=="0px"){line.style.position="relative";line.style.left=s.dx;}
+    return line;
+  }
+  function makeBodyRow(rowSpecs){
+    const row=el("div","pm-body-row");
+    (rowSpecs||[]).forEach(spec=>row.append(makeBodyLine(spec)));
+    return row;
+  }
+  function appendBody(target,item){
+    if(Array.isArray(item.bodyRows)&&item.bodyRows.length){
+      item.bodyRows.forEach(row=>target.append(makeBodyRow(row)));
+    }else if(Array.isArray(item.bodySids)&&item.bodySids.length){
+      item.bodySids.forEach(spec=>target.append(makeBodyLine(spec)));
+    }else if(item.sid) target.append(makeBodyLine({sid:item.sid,align:item.align}));
+  }
+  function buildSubject(item){return el("h2","pm-subject",tBySid(item.sid));}
+  function buildTitle(item){
+    const title=el("h3","pm-title",tBySid(item.sid));
+    if(["left","right","center"].includes(item.align)) title.style.textAlign=item.align;
+    return title;
+  }
+  function buildRemark(item){
+    const note=el("aside","pm-remark");
+    if(item.titleSid) note.append(el("h3","pm-remark__title",tBySid(item.titleSid)));
+    appendBody(note,item);
+    if(["left","right","center"].includes(item.align)) note.style.textAlign=item.align;
+    return note;
+  }
+  function buildCard(item){
+    const card=el("article","pm-card");
+    if(item.variant) card.classList.add("pm-card--"+item.variant);
+    if(item.note) card.classList.add("pm-card--note");
+
+    const sources=(Array.isArray(item.srcs)?item.srcs:[item.src]).filter(Boolean);
+    if(sources.length){
+      const media=el("div","pm-card__media");
+      if(sources.length>1) media.classList.add("pm-card__media--multiple");
+      if(item.ratio) media.style.aspectRatio=item.ratio;
+      sources.forEach((src,index)=>{
+        const figure=el("figure","pm-photo");
+        const img=el("img");
+        img.alt=tBySid(item.altSid||"pm_image_alt")+(sources.length>1?" "+(index+1):"");
+        img.loading=item.eager?"eager":"lazy";
+        img.decoding="async";
+        img.style.objectFit=item.fit||"contain";
+        img.addEventListener("error",()=>{
+          const message=el("span","pm-image-error",tBySid("pm_image_error")+" "+src.split("/").pop());
+          img.replaceWith(message);
+        },{once:true});
+        img.src=src;
+        if(item.href){
+          const link=el("a");
+          link.href=item.href;
+          link.setAttribute("aria-label",tBySid(item.altSid||"pm_banner_alt"));
+          link.append(img);
+          figure.append(link);
+        }else figure.append(img);
+        media.append(figure);
+      });
+      card.append(media);
+    }
+    if(item.titleSid||item.bodySids?.length||item.bodyRows?.length||item.sid){
+      const body=el("div","pm-card__body");
+      if(item.titleSid) body.append(el("h3","pm-card__title",tBySid(item.titleSid)));
+      appendBody(body,item);
+      card.append(body);
+    }
+    return card;
+  }
+  function buildDivider(item){
+    const node=el("div","pm-divider");
+    if(item.sid) node.append(el("span","pm-divider__label",tBySid(item.sid)));
+    return node;
+  }
+  const builders={
+    subject:buildSubject,title:buildTitle,remark:buildRemark,card:buildCard,
+    divider:buildDivider,spacer:item=>el("div","pm-spacer pm-spacer--"+(item.size||"md"))
+  };
+  function renderItems(){
+    const frag=document.createDocumentFragment();
+    for(const item of items){
+      if(!item||!builders[item.kind]) continue;
+      const node=builders[item.kind](item);
+      if(item.fullWidth) node.classList.add("pm-item--full");
+      if(item.id){node.id=item.id;node.dataset.pmId=item.id;}
+      frag.append(node);
+    }
+    grid.replaceChildren(frag);
+    grid.setAttribute("aria-busy","false");
+  }
+  async function loadJson(url){
+    const res=await fetch(url,{cache:"no-store"});
+    if(!res.ok) throw new Error("Failed to load "+url+" ("+res.status+")");
+    return res.json();
+  }
+  function showLoadError(){
+    const message=ready?tBySid("pm_load_error"):
+      lang==="ko"?"Premier 페이지의 자료를 불러오지 못했습니다. 파일 경로와 JSON 형식을 확인해 주세요.":
+      "Could not load the Premier page data. Check the file paths and JSON format.";
+    const note=el("aside","pm-remark");
+    note.setAttribute("role","alert");
+    note.append(el("div","pm-body",message));
+    grid.replaceChildren(note);
+    grid.setAttribute("aria-busy","false");
+  }
+  async function bootPremier(){
+    try{
+      const [layout,ko,en]=await Promise.all([
+        loadJson(LAYOUT_URL),loadJson(STRINGS_URL.ko),loadJson(STRINGS_URL.en)
+      ]);
+      if(!Array.isArray(layout)||!ko||!en) throw new Error("Invalid Premier data");
+      items=layout;
+      dictionaries={ko,en};
+      ready=true;
+      setLanguage(lang,true);
+      if(location.hash){
+        const id=decodeURIComponent(location.hash.substring(1));
+        const heading=document.getElementById(id);
+        if(heading) heading.scrollIntoView({block:"start"});
+      }
+    }catch(err){
+      console.error("Premier:",err);
+      failed=true;
+      showLoadError();
+    }
+  }
+  document.getElementById("year").textContent=String(new Date().getFullYear());
+  document.querySelectorAll("[data-lang-btn]").forEach(button=>{
+    button.addEventListener("click",()=>setLanguage(button.dataset.langBtn,true));
+  });
+  window.addEventListener("storage",event=>{
+    if(event.key===LANG_KEY&&event.newValue) setLanguage(event.newValue,false);
+  });
+  updateLanguageUI();
+  bootPremier();
+})();
+</script>
+</body>
+</html>

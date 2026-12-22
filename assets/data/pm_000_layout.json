@@ -1,0 +1,490 @@
+[
+  {
+    "id": "pm_banner",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/premier_banner.png",
+    "altSid": "pm_banner_alt",
+    "href": "https://play.google.com/store/apps/details?id=net.measure_master.mmpremier",
+    "eager": true,
+    "variant": "banner"
+  },
+  {
+    "id": "pm_diff_title",
+    "kind": "subject",
+    "sid": "pm_diff_title"
+  },
+  {
+    "id": "pm_diff",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "bodySids": [
+      "pm_diff1",
+      "pm_diff2",
+      "pm_diff3"
+    ]
+  },
+  {
+    "id": "pm_3d_title",
+    "kind": "subject",
+    "sid": "pm_3d_title"
+  },
+  {
+    "id": "pm_3d_case",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "srcs": [
+      "/images/premier/3D_distance.png",
+      "/images/premier/3D_distance1.png"
+    ],
+    "altSid": "pm_3d_body",
+    "bodySids": [
+      "pm_3d_body"
+    ]
+  },
+  {
+    "id": "pm_posture_title",
+    "kind": "subject",
+    "sid": "pm_posture_title"
+  },
+  {
+    "id": "pm_posture_rem1_block",
+    "kind": "remark",
+    "bodySids": [
+      "pm_posture_rem1"
+    ],
+    "align": "left",
+    "fullWidth": true
+  },
+  {
+    "id": "pm_posture_base",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/standard_posture.png",
+    "altSid": "pm_posture_standard",
+    "titleSid": "pm_posture_standard",
+    "bodySids": [
+      "pm_posture1",
+      "pm_posture2"
+    ],
+    "variant": "posture"
+  },
+  {
+    "id": "pm_posture_good_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/good_posture.png",
+    "altSid": "pm_posture_good",
+    "titleSid": "pm_posture_good",
+    "bodySids": [
+      "pm_posture3",
+      "pm_posture4"
+    ],
+    "variant": "posture"
+  },
+  {
+    "id": "pm_posture_bad_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/bad_posture.png",
+    "altSid": "pm_posture_bad",
+    "titleSid": "pm_posture_bad",
+    "bodySids": [
+      "pm_posture_rem2"
+    ],
+    "variant": "posture",
+    "note": true
+  },
+  {
+    "id": "pm_drawing_title",
+    "kind": "subject",
+    "sid": "pm_drawing_title"
+  },
+  {
+    "id": "pm_draw12",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "srcs": [
+      "/images/premier/drawing1.jpg",
+      "/images/premier/drawing2.jpg"
+    ],
+    "altSid": "pm_drawing_1",
+    "bodySids": [
+      "pm_drawing_1",
+      "pm_drawing_2"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_draw34",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "srcs": [
+      "/images/premier/drawing3.jpg",
+      "/images/premier/drawing4.jpg"
+    ],
+    "altSid": "pm_drawing_3",
+    "bodySids": [
+      "pm_drawing_3"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_draw56",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "srcs": [
+      "/images/premier/drawing5.jpg",
+      "/images/premier/drawing6.jpg"
+    ],
+    "altSid": "pm_drawing_4",
+    "bodySids": [
+      "pm_drawing_4"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_drawing_rem1_block",
+    "kind": "remark",
+    "bodySids": [
+      "pm_drawing_rem1",
+      "pm_drawing_rem2",
+      "pm_drawing_rem3"
+    ],
+    "align": "left",
+    "fullWidth": true
+  },
+  {
+    "id": "pm_height_title",
+    "kind": "subject",
+    "sid": "pm_height_title"
+  },
+  {
+    "id": "pm_mark",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/marking.png",
+    "altSid": "pm_height_1",
+    "bodySids": [
+      "pm_height_1"
+    ]
+  },
+  {
+    "id": "pm_height_rem1_block",
+    "kind": "remark",
+    "bodySids": [
+      "pm_height_rem1"
+    ],
+    "align": "left",
+    "fullWidth": true
+  },
+  {
+    "id": "pm_room",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/dining_room.png",
+    "altSid": "pm_height_2",
+    "bodySids": [
+      "pm_height_2"
+    ]
+  },
+  {
+    "id": "pm_height_blue",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/drawing12.png",
+    "altSid": "pm_height_3",
+    "bodySids": [
+      "pm_height_3"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_height_white",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/drawing34.png",
+    "altSid": "pm_height_4",
+    "bodySids": [
+      "pm_height_4"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_height_pin",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/drawing56.png",
+    "altSid": "pm_height_5",
+    "bodySids": [
+      "pm_height_5"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_height_slider",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/drawing7.jpg",
+    "altSid": "pm_height_6",
+    "bodySids": [
+      "pm_height_6"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_height_rem2_block",
+    "kind": "remark",
+    "bodySids": [
+      "pm_height_rem2",
+      "pm_height_rem3"
+    ],
+    "align": "left",
+    "fullWidth": true
+  },
+  {
+    "id": "pm_special_title",
+    "kind": "subject",
+    "sid": "pm_special_title"
+  },
+  {
+    "id": "pm_special_balcony",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/apartment.png",
+    "altSid": "pm_special_1",
+    "bodySids": [
+      "pm_special_1"
+    ],
+    "variant": "portrait"
+  },
+  {
+    "id": "pm_special_table",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/shot_to_table.png",
+    "altSid": "pm_special_2",
+    "bodySids": [
+      "pm_special_2"
+    ]
+  },
+  {
+    "id": "pm_special_rem1_block",
+    "kind": "remark",
+    "bodySids": [
+      "pm_special_rem1"
+    ],
+    "align": "left",
+    "fullWidth": true
+  },
+  {
+    "id": "pm_apartment01",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/apartment01.png",
+    "altSid": "pm_special_3",
+    "bodySids": [
+      "pm_special_3"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_apartment23",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/apartment23.png",
+    "altSid": "pm_special_4",
+    "bodySids": [
+      "pm_special_4"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_apartment45",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/apartment45.png",
+    "altSid": "pm_special_5",
+    "bodySids": [
+      "pm_special_5"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_special_rem2_block",
+    "kind": "remark",
+    "bodySids": [
+      "pm_special_rem2"
+    ],
+    "align": "left",
+    "fullWidth": true
+  },
+  {
+    "id": "pm_examples_title",
+    "kind": "subject",
+    "sid": "pm_examples_title"
+  },
+  {
+    "id": "pm_ex_ascon_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/ascon.png",
+    "altSid": "pm_ex_ascon",
+    "bodySids": [
+      "pm_ex_ascon"
+    ]
+  },
+  {
+    "id": "pm_ex_table_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/shot_to_table.png",
+    "altSid": "pm_ex_table",
+    "bodySids": [
+      "pm_ex_table"
+    ]
+  },
+  {
+    "id": "pm_ex_ground_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/shot_to_ground.png",
+    "altSid": "pm_ex_ground",
+    "bodySids": [
+      "pm_ex_ground"
+    ]
+  },
+  {
+    "id": "pm_ex_embroidery_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/embroidery.png",
+    "altSid": "pm_ex_embroidery",
+    "bodySids": [
+      "pm_ex_embroidery"
+    ]
+  },
+  {
+    "id": "pm_ex_pattern_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/completed_pattern.png",
+    "altSid": "pm_ex_pattern",
+    "bodySids": [
+      "pm_ex_pattern"
+    ]
+  },
+  {
+    "id": "pm_ex_cutter_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/cutter.png",
+    "altSid": "pm_ex_cutter",
+    "bodySids": [
+      "pm_ex_cutter"
+    ]
+  },
+  {
+    "id": "pm_ex_land_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/my_plant.png",
+    "altSid": "pm_ex_land",
+    "bodySids": [
+      "pm_ex_land"
+    ]
+  },
+  {
+    "id": "pm_ex_green_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/on_green.png",
+    "altSid": "pm_ex_green",
+    "bodySids": [
+      "pm_ex_green"
+    ]
+  },
+  {
+    "id": "pm_ex_green1_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/on_green1.png",
+    "altSid": "pm_ex_green1",
+    "bodySids": [
+      "pm_ex_green1"
+    ]
+  },
+  {
+    "id": "pm_ex_fairway_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/fairway.png",
+    "altSid": "pm_ex_fairway",
+    "bodySids": [
+      "pm_ex_fairway"
+    ]
+  },
+  {
+    "id": "pm_ex_classroom_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/classroom.png",
+    "altSid": "pm_ex_classroom",
+    "bodySids": [
+      "pm_ex_classroom"
+    ]
+  },
+  {
+    "id": "pm_ex_geometry_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/geometric_class.png",
+    "altSid": "pm_ex_geometry",
+    "bodySids": [
+      "pm_ex_geometry"
+    ]
+  },
+  {
+    "id": "pm_ex_family_card",
+    "kind": "card",
+    "fullWidth": false,
+    "fit": "contain",
+    "src": "/images/premier/home_family.png",
+    "altSid": "pm_ex_family",
+    "bodySids": [
+      "pm_ex_family"
+    ]
+  }
+]
