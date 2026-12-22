@@ -302,15 +302,23 @@
     "align": "left",
     "fullWidth": true
   },
+
+  {
+    "id": "pm_high_title",
+    "kind": "title",
+    "sid": "pm_high_title",
+    "align": "center",
+    "fullWidth": true
+  }
   {
     "id": "pm_apartment01",
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
     "src": "/images/premier/apartment01.png",
-    "altSid": "pm_special_3",
+    "altSid": "pm_high_1",
     "bodySids": [
-      "pm_special_3"
+      "pm_high_1"
     ],
     "variant": "screens"
   },
@@ -320,9 +328,9 @@
     "fullWidth": true,
     "fit": "contain",
     "src": "/images/premier/apartment23.png",
-    "altSid": "pm_special_4",
+    "altSid": "pm_high_2",
     "bodySids": [
-      "pm_special_4"
+      "pm_high_2"
     ],
     "variant": "screens"
   },
@@ -332,12 +340,57 @@
     "fullWidth": true,
     "fit": "contain",
     "src": "/images/premier/apartment45.png",
-    "altSid": "pm_special_5",
+    "altSid": "pm_high_3",
     "bodySids": [
-      "pm_special_5"
+      "pm_high_3"
     ],
     "variant": "screens"
   },
+
+  {
+    "id": "pm_low_title",
+    "kind": "title",
+    "sid": "pm_low_title",
+    "align": "center",
+    "fullWidth": true
+  }
+  {
+    "id": "pm_table_low1",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/table_low1.png",
+    "altSid": "pm_low_1",
+    "bodySids": [
+      "pm_low_1"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_table_low2",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/table_low2.png",
+    "altSid": "pm_low_2",
+    "bodySids": [
+      "pm_low_2"
+    ],
+    "variant": "screens"
+  },
+  {
+    "id": "pm_table_low3",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier//table_low3.png",
+    "altSid": "pm_low_3",
+    "bodySids": [
+      "pm_low_3"
+    ],
+    "variant": "screens"
+  },
+
   {
     "id": "pm_special_rem2_block",
     "kind": "remark",
@@ -347,7 +400,6 @@
     "align": "left",
     "fullWidth": true
   },
-
   {
     "id": "pm_both_title",
     "kind": "subject",
@@ -358,6 +410,10 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
+    "srcs": [
+      "/images/premier/both_white.png",
+      "/images/premier/both_red.png"
+    ],
     "altSid": "pm_both_body",
     "bodySids": [
       "pm_both_body1",

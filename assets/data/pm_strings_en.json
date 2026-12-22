@@ -46,13 +46,23 @@
   "pm_height_6": "6. Open the widget and adjust the slider until the updated line lengths match the known distances between your marks. The sample picture shows 1.45m as the height matching with real dimensions",
   "pm_height_rem2": "This value is saved as the camera height for your normal shooting posture. It remains unchanged until you edit it, so you do not need to set it for every photo.",
   "pm_height_rem3": "If the horizontal and vertical measurements cannot both be matched despite accurate drawing, choose the height that gives the closest overall agreement. Small errors in the marks or the physical geometry may cause differences.",
+
   "pm_special_title": "Adjusting camera height in special situations",
   "pm_special_1": "Example 1. Photographing a ground from an building roof.",
   "pm_special_2": "Example 2. Photographing a plan on a table. Here, camera height is measured from the tabletop rather than from the floor.",
   "pm_special_rem1": "Similar to the perspective correction method in [RedEye], this method derives the camera height from an object with known dimensions.",
-  "pm_special_3": "1. Identify an object with known dimensions. In this example, a 4 m × 13 m designated fire-engine parking area is used.",
-  "pm_special_4": "2. Draw the measurement shape in [BlueEye], complete the representative plane shape in [WhiteEye], then turn [PIN] on and check the estimated values.",
-  "pm_special_5": "3. Adjust the height input and slider in the widget until the estimates match, or are as close as possible to, the actual dimensions. This picture shows the camera height as 52.35m",
+
+
+  "pm_high_title": "When Higher Than Normal Stand",
+  "pm_high_1": "1. Identify an object with known dimensions. In this example, a 4 m × 13 m designated fire-engine parking area is used.",
+  "pm_high_2": "2. Draw the measurement shape in [BlueEye], complete the representative plane shape in [WhiteEye], then turn [PIN] on and check the estimated values.",
+  "pm_high_3": "3. Adjust the height input and slider in the widget until the estimates match, or are as close as possible to, the actual dimensions. This picture shows the camera height as 52.35m",
+
+  "pm_low_title": "When Shorter Than Normal Stand",
+  "pm_low_1": "1. When the camera targets on the table, the actual height becomes short as less as table's height.",
+  "pm_low_2": "2. The width 21cm, the length 30cm about of A4 paper was used for reference lengths here.",
+  "pm_low_3": "3. The actual height came out as 57cm here. You may well measure the real height with a scale, instead of picturing like this time.",
+
   "pm_special_rem2": "The steps so far are similar to those in [RedEye]. The advantage of [WhiteEye] is that the calibrated height and properly corrected plane information can also support measurements of other nearby objects without placing a separate reference rectangle. Restore your normal shooting height when returning to ordinary photography.",
 
   "pm_both_title": "Both modes are available via [WhiteEye] and [RedEye]",
