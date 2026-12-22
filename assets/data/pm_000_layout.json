@@ -137,7 +137,10 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "srcs": "/images/premier/drawing12.png",
+    "srcs": [
+      "/images/premier/drawing1.jpg",
+      "/images/premier/drawing2.jpg"
+    ],
     "altSid": "pm_drawing12",
     "bodySids": [
       "pm_drawing_1",
@@ -150,7 +153,10 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "srcs": "/images/premier/drawing34.png",
+    "srcs": [
+      "/images/premier/drawing3.jpg",
+      "/images/premier/drawing4.jpg"
+    ],
     "altSid": "pm_drawing3",
     "bodySids": [
       "pm_drawing_3"
@@ -162,7 +168,10 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "srcs": "/images/premier/drawing56.png",
+    "srcs": [
+      "/images/premier/drawing5.jpg",
+      "/images/premier/drawing6.jpg"
+    ],
    "altSid": "pm_drawing_4",
     "bodySids": [
       "pm_drawing_4"
