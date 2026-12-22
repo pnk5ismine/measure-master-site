@@ -174,7 +174,9 @@
     ],
    "altSid": "pm_drawing_4",
     "bodySids": [
-      "pm_drawing_4"
+      "pm_drawing_4",
+      "pm_drawing_5",
+      "pm_drawing_6"
     ],
     "variant": "screens"
   },
