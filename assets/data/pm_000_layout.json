@@ -309,7 +309,7 @@
     "sid": "pm_high_title",
     "align": "center",
     "fullWidth": true
-  }
+  },
   {
     "id": "pm_apartment01",
     "kind": "card",
@@ -353,7 +353,7 @@
     "sid": "pm_low_title",
     "align": "center",
     "fullWidth": true
-  }
+  },
   {
     "id": "pm_table_low1",
     "kind": "card",
@@ -383,7 +383,7 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "src": "/images/premier//table_low3.png",
+    "src": "/images/premier/table_low3.png",
     "altSid": "pm_low_3",
     "bodySids": [
       "pm_low_3"
