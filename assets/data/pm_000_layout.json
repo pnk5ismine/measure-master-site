@@ -46,7 +46,7 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "src": "/images/premier/classroom.png",
+    "src": "/images/premier/indoor_stair3.png",
     "altSid": "pm_diff2_indoor_stair3",
     "bodySids": [
       "pm_diff2"
@@ -137,7 +137,7 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "srcs": "/images/premier/drawing12.jpg",
+    "srcs": "/images/premier/drawing12.png",
     "altSid": "pm_drawing12",
     "bodySids": [
       "pm_drawing_1",
@@ -150,7 +150,7 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "srcs": "/images/premier/drawing34.jpg",
+    "srcs": "/images/premier/drawing34.png",
     "altSid": "pm_drawing3",
     "bodySids": [
       "pm_drawing_3"
@@ -162,7 +162,7 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "srcs": "/images/premier/drawing56.jpg",
+    "srcs": "/images/premier/drawing56.png",
    "altSid": "pm_drawing_4",
     "bodySids": [
       "pm_drawing_4"

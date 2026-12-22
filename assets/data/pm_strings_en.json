@@ -12,7 +12,7 @@
   "pm_diff2_title": "2. 3D Distance",
   "pm_diff2": "Measure the straight-line distance between two points on different planes in three-dimensional space.",
   "pm_diff3_title": "3. Automatic Drawing via AI",
-  "pm_diff3": "AI-assisted automatic drawing (in preparation).",
+  "pm_diff3": "AI-assisted automatic drawing (in preparation). Complecated pattern and design can be drawn automatically via AI instead of manual work ",
 
   "pm_posture_title": "Basic shooting posture",
   "pm_posture_rem1": "When taking photos for measurement, maintain your familiar basic shooting posture.",
@@ -31,7 +31,7 @@
   "pm_drawing_4": "4. Once the shape matches the boundaries accurately, tap [PIN] in the top menu to lock its reference points.",
   "pm_drawing_rem1": "This is the most important step. It enables actual length and area calculations in [BlueEye].",
   "pm_drawing_rem2": "When [PIN] is enabled, the shape is automatically corrected to satisfy geometric constraints, accounting for drawing errors or minor irregularities in the physical shape.",
-  "pm_drawing_rem3": "If the drawing is inaccurate, the corrected shape may not match the actual boundaries. Turn [PIN] off and use [MOVE] to refine the alignment.",
+  "pm_drawing_rem3": "If the drawing is inaccurate, the corrected shape may not match the actual boundaries. Turn [PIN] off and use [MOVE] to refine the alignment, and return to [PIN] on",
   "pm_height_title": "How to set your  basic camera height",
   "pm_height_1": "1. Place marks at a central point and at known horizontal and vertical intervals on a wall. Remember the actual distances between the marks.",
   "pm_height_rem1": "This example uses a cross-shaped arrangement with 1 m marked intervals. Wider intervals, where practical, can improve calibration accuracy.",
