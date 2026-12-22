@@ -6,45 +6,71 @@
     "fit": "contain",
     "src": "/images/premier/premier_banner.png",
     "altSid": "pm_banner_alt",
-    "href": "https://play.google.com/store/apps/details?id=net.measure_master.mmpremier",
+    "href": "",
     "eager": true,
     "variant": "banner"
   },
   {
-    "id": "pm_diff_title",
+    "id": "pm_diff_subject",
     "kind": "subject",
-    "sid": "pm_diff_title"
+    "sid": "pm_diff_subject"
   },
   {
-    "id": "pm_diff",
+    "id": "pm_diff1_title",
+    "kind": "title",
+    "sid": "pm_diff1_title",
+    "align": "center",
+    "fullWidth": true
+  },
+
+  {
+    "id": "pm_diff1",
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
+    "src": "/images/premier/classroom.png",
+    "altSid": "pm_diff1_classroom",
     "bodySids": [
-      "pm_diff1",
-      "pm_diff2",
+      "pm_diff1"
+    ]
+  },
+  {
+    "id": "pm_diff2_title",
+    "kind": "title",
+    "sid": "pm_diff2_title",
+    "align": "center",
+    "fullWidth": true
+  },
+  {
+    "id": "pm_diff2",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/classroom.png",
+    "altSid": "pm_diff2_indoor_stair3",
+    "bodySids": [
+      "pm_diff2"
+    ]
+  },
+  {
+    "id": "pm_diff3_title",
+    "kind": "title",
+    "sid": "pm_diff3_title",
+    "align": "center",
+    "fullWidth": true
+  },
+  {
+    "id": "pm_diff3",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "src": "/images/premier/embroidery.png",
+    "altSid": "pm_diff3_embroidery",
+    "bodySids": [
       "pm_diff3"
     ]
   },
-  {
-    "id": "pm_3d_title",
-    "kind": "subject",
-    "sid": "pm_3d_title"
-  },
-  {
-    "id": "pm_3d_case",
-    "kind": "card",
-    "fullWidth": true,
-    "fit": "contain",
-    "srcs": [
-      "/images/premier/3D_distance.png",
-      "/images/premier/3D_distance1.png"
-    ],
-    "altSid": "pm_3d_body",
-    "bodySids": [
-      "pm_3d_body"
-    ]
-  },
+
   {
     "id": "pm_posture_title",
     "kind": "subject",
@@ -111,11 +137,8 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "srcs": [
-      "/images/premier/drawing1.jpg",
-      "/images/premier/drawing2.jpg"
-    ],
-    "altSid": "pm_drawing_1",
+    "srcs": "/images/premier/drawing12.jpg",
+    "altSid": "pm_drawing12",
     "bodySids": [
       "pm_drawing_1",
       "pm_drawing_2"
@@ -127,11 +150,8 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "srcs": [
-      "/images/premier/drawing3.jpg",
-      "/images/premier/drawing4.jpg"
-    ],
-    "altSid": "pm_drawing_3",
+    "srcs": "/images/premier/drawing34.jpg",
+    "altSid": "pm_drawing3",
     "bodySids": [
       "pm_drawing_3"
     ],
@@ -142,11 +162,8 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "srcs": [
-      "/images/premier/drawing5.jpg",
-      "/images/premier/drawing6.jpg"
-    ],
-    "altSid": "pm_drawing_4",
+    "srcs": "/images/premier/drawing56.jpg",
+   "altSid": "pm_drawing_4",
     "bodySids": [
       "pm_drawing_4"
     ],
@@ -204,10 +221,11 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "src": "/images/premier/drawing12.png",
+    "src": "/images/premier/pm_height12.png",
     "altSid": "pm_height_3",
     "bodySids": [
-      "pm_height_3"
+      "pm_height_3",
+      "pm_height_4"
     ],
     "variant": "screens"
   },
@@ -216,37 +234,15 @@
     "kind": "card",
     "fullWidth": true,
     "fit": "contain",
-    "src": "/images/premier/drawing34.png",
-    "altSid": "pm_height_4",
-    "bodySids": [
-      "pm_height_4"
-    ],
-    "variant": "screens"
-  },
-  {
-    "id": "pm_height_pin",
-    "kind": "card",
-    "fullWidth": true,
-    "fit": "contain",
-    "src": "/images/premier/drawing56.png",
+    "src": "/images/premier/pm_height34.png",
     "altSid": "pm_height_5",
     "bodySids": [
-      "pm_height_5"
-    ],
-    "variant": "screens"
-  },
-  {
-    "id": "pm_height_slider",
-    "kind": "card",
-    "fullWidth": true,
-    "fit": "contain",
-    "src": "/images/premier/drawing7.jpg",
-    "altSid": "pm_height_6",
-    "bodySids": [
+      "pm_height_5",
       "pm_height_6"
     ],
     "variant": "screens"
   },
+
   {
     "id": "pm_height_rem2_block",
     "kind": "remark",
@@ -257,6 +253,7 @@
     "align": "left",
     "fullWidth": true
   },
+
   {
     "id": "pm_special_title",
     "kind": "subject",
@@ -267,7 +264,7 @@
     "kind": "card",
     "fullWidth": false,
     "fit": "contain",
-    "src": "/images/premier/apartment.png",
+    "src": "/images/premier/shot_to_ground.png",
     "altSid": "pm_special_1",
     "bodySids": [
       "pm_special_1"
@@ -339,6 +336,24 @@
     "align": "left",
     "fullWidth": true
   },
+
+  {
+    "id": "pm_both_title",
+    "kind": "subject",
+    "sid": "pm_both_title"
+  },
+  {
+    "id": "pm_both_case",
+    "kind": "card",
+    "fullWidth": true,
+    "fit": "contain",
+    "altSid": "pm_both_body",
+    "bodySids": [
+      "pm_both_body1",
+      "pm_both_body2"
+    ]
+  },
+
   {
     "id": "pm_examples_title",
     "kind": "subject",
