@@ -6,7 +6,7 @@
     "fit": "contain",
     "src": "/images/premier/premier_banner.png",
     "altSid": "pm_banner_alt",
-    "href": "",
+    "href": "/premier-test.html",
     "eager": true,
     "variant": "banner"
   },
